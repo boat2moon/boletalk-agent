@@ -17,7 +17,7 @@
  *   → 写入 MemoryChunk 表
  */
 
-import postgres from "postgres";
+import { sql } from "@/lib/db/client";
 import { chunkPlainText } from "./chunker";
 import { embedQuery, embedTexts } from "./embedding";
 
@@ -56,7 +56,7 @@ function getDbConnection() {
   if (!url) {
     throw new Error("POSTGRES_URL is not set");
   }
-  return postgres(url);
+  return sql;
 }
 
 // ─── 记忆检索 ─────────────────────────────────────────

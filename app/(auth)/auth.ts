@@ -9,7 +9,7 @@ import GitHub from "next-auth/providers/github";
 import Email from "next-auth/providers/nodemailer";
 import { createTransport } from "nodemailer";
 
-import postgres from "postgres";
+import { sql as client } from "@/lib/db/client";
 import { DUMMY_PASSWORD } from "@/lib/constants";
 import {
   cleanupExpiredGuests,
@@ -49,8 +49,6 @@ declare module "next-auth/jwt" {
 }
 
 // 创建 Drizzle 实例用于 adapter
-// biome-ignore lint: Forbidden non-null assertion.
-const client = postgres(process.env.POSTGRES_URL!);
 const db = drizzle(client);
 
 /**

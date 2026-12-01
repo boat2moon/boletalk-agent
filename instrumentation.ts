@@ -1,5 +1,4 @@
-import { registerOTel } from "@vercel/otel";
-
+// Cloudflare Workers 不支持 @vercel/otel；保留空 register 以兼容 Next instrumentation 钩子。
 export function register() {
-  registerOTel({ serviceName: "ai-chatbot" });
+  // no-op on Cloudflare Workers
 }

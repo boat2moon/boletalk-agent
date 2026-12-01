@@ -13,7 +13,7 @@
  */
 
 import { generateText } from "ai";
-import postgres from "postgres";
+import { sql } from "@/lib/db/client";
 import { embedQuery } from "./embedding";
 
 // ─── 类型定义 ─────────────────────────────────────────
@@ -61,7 +61,7 @@ function getDbConnection() {
   if (!url) {
     throw new Error("POSTGRES_URL is not set");
   }
-  return postgres(url);
+  return sql;
 }
 
 // ─── HyDE：假设文档嵌入 ─────────────────────────────
