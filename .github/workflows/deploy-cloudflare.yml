@@ -1,0 +1,33 @@
+name: Deploy to Cloudflare Workers
+
+# 手动触发为主；配好 CLOUDFLARE_API_TOKEN 后可改为 push 自动部署。
+# 前置：仓库 Secrets 需有 CLOUDFLARE_API_TOKEN（权限：Workers Scripts Edit、
+# Workers KV Storage Edit、D1 Edit、Hyperdrive Edit）与 CLOUDFLARE_ACCOUNT_ID。
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Build OpenNext
+        run: npx opennextjs-cloudflare build
+
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
